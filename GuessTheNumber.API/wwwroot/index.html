@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guess The Number 🎮</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f0f0f0;
+        }
+
+        h1 {
+            font-size: 36px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 18px;
+            width: 100px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        #attempts {
+            margin-top: 10px;
+            font-size: 18px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Guess The Number 🎮</h1>
+
+    <button onclick="startGame()">Start Game</button>
+    <br><br>
+
+    <input id="numberInput" type="number" placeholder="1-100" min="1" max="100">
+    <button onclick="guess()">Guess</button>
+
+    <div id="result"></div>
+    <div id="attempts"></div>
+
+    <script>
+        let gameId = null;
+        let attemptCount = 0;
+
+        async function startGame() {
+            try {
+                const response = await fetch('/start', { method: 'POST' });
+                const data = await response.json();
+                gameId = data.gameId;
+                attemptCount = 0;
+
+                document.getElementById("result").innerText = "Game started! Enter a number.";
+                document.getElementById("attempts").innerText = "Attempts: 0";
+            } catch (error) {
+                console.error(error);
+                alert("Error starting game. Make sure backend is running.");
+            }
+        }
+
+        async function guess() {
+            if (!gameId) {
+                alert("Please start the game first!");
+                return;
+            }
+
+            const number = document.getElementById("numberInput").value;
+            if (!number || number < 1 || number > 100) {
+                alert("Enter a number between 1 and 100");
+                return;
+            }
+
+            try {
+                const response = await fetch(`/guess?gameId=${gameId}&number=${number}`, { method: 'POST' });
+                const data = await response.json();
+
+                attemptCount = data.attempts || attemptCount + 1;
+
+                document.getElementById("result").innerText = "Result: " + data.result;
+                document.getElementById("attempts").innerText = "Attempts: " + attemptCount;
+
+                if (data.result === "correct") {
+                    alert(`🎉 Correct! You guessed the number in ${attemptCount} attempts.`);
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Error making a guess. Make sure backend is running.");
+            }
+        }
+    </script>
+</body>
+</html>

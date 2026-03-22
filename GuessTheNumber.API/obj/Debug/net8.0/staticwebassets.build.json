@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "Dvf2Cq2kA2ZWASABRvW3yvYxXSyf8RoNzIEOQkywrHY=",
+  "Source": "GuessTheNumber.API",
+  "BasePath": "_content/GuessTheNumber.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "GuessTheNumber.API\\wwwroot",
+      "Source": "GuessTheNumber.API",
+      "ContentRoot": "C:\\Users\\tural\\OneDrive\\Desktop\\C#\\GuessTheNumber.API\\GuessTheNumber.API\\wwwroot\\",
+      "BasePath": "_content/GuessTheNumber.API",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\tural\\OneDrive\\Desktop\\C#\\GuessTheNumber.API\\GuessTheNumber.API\\wwwroot\\index.html",
+      "SourceId": "GuessTheNumber.API",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\tural\\OneDrive\\Desktop\\C#\\GuessTheNumber.API\\GuessTheNumber.API\\wwwroot\\",
+      "BasePath": "_content/GuessTheNumber.API",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    }
+  ]
+}
